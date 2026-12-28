@@ -175,9 +175,9 @@ async function refreshStatus() {
     const response = await fetch("/api/status");
     if (!response.ok) throw new Error("Backend nicht erreichbar");
     const status = await response.json();
-    word.textContent = status.configured ? "Bereit" : "Setup";
+    word.textContent = status.configured ? "Konfiguriert" : "Setup";
     detail.textContent = status.configured ? status.label + " · " + status.model : "KI-Anbieter noch nicht konfiguriert";
-    top.innerHTML = "<i></i> " + (status.configured ? "KI verbunden" : "Backend bereit");
+    top.innerHTML = "<i></i> " + (status.configured ? "KI konfiguriert" : "Backend bereit");
     top.classList.toggle("connected", status.configured);
   } catch {
     word.textContent = "Offline";
