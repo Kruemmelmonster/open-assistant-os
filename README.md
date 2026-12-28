@@ -4,7 +4,7 @@
 
 Open Assistant OS is a modular, self-hostable platform designed to help individuals and small businesses manage information and automate everyday work.
 
-> Status: Early planning / project scaffold. The first release is not yet production-ready.
+> Status: MVP dashboard preview published. Not production-ready; AI provider and persistence are not connected yet.
 
 ## Goals
 
@@ -19,7 +19,7 @@ Open Assistant OS is a modular, self-hostable platform designed to help individu
 | Module | Purpose | Status |
 |---|---|---|
 | AI Core | Provider-agnostic model interface | Planned |
-| Web App | Main user interface | Planned |
+| Web App | Responsive dashboard and assistant preview | MVP preview |
 | Automations | User-approved task workflows | Planned |
 | Integrations | Connectors for external services | Planned |
 | Documentation | Setup, guides and architecture | In progress |
@@ -37,11 +37,11 @@ Open Assistant OS is a modular, self-hostable platform designed to help individu
 ### Phase 0 — Foundation
 - [x] Define project name and initial scope
 - [x] Add repository documentation and license
-- [ ] Agree on MVP requirements
-- [ ] Select initial technology stack
+- [x] Agree on an initial dashboard direction
+- [x] Publish the first web-app preview
 
 ### Phase 1 — MVP
-- [ ] Basic web interface
+- [x] Basic web interface
 - [ ] Secure configuration management
 - [ ] Pluggable AI provider interface
 - [ ] Conversation history controls
@@ -52,6 +52,10 @@ Open Assistant OS is a modular, self-hostable platform designed to help individu
 - [ ] Permission-aware automation framework
 - [ ] Plugin documentation
 - [ ] Internationalization
+
+## Run the web preview
+
+Open `apps/web/index.html` in a modern browser. See [apps/web/README.md](apps/web/README.md) for details.
 
 ## Contributing
 
