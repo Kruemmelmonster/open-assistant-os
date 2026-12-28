@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Open Assistant OS — Workspace</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Open Assistant OS Startseite">
+        <span class="brand-mark">O<span>A</span></span>
+        <span><strong>Open Assistant</strong><small>OPERATING SYSTEM</small></span>
+      </a>
+      <div class="workspace-switch"><span class="workspace-avatar">H</span><span><b>Mein Workspace</b><small>Persönlicher Bereich</small></span><span class="chevron">⌄</span></div>
+      <p class="nav-label">WORKSPACE</p>
+      <nav class="main-nav">
+        <button class="nav-item active" data-view="overview"><span>◫</span> Übersicht</button>
+        <button class="nav-item" data-view="assistant"><span>✳</span> KI-Assistent</button>
+        <button class="nav-item" data-view="tasks"><span>☷</span> Aufgaben <em>3</em></button>
+        <button class="nav-item" data-view="documents"><span>▤</span> Dokumente</button>
+        <button class="nav-item" data-view="automations"><span>⌘</span> Automatisierungen</button>
+      </nav>
+      <p class="nav-label tools-label">VERWALTUNG</p>
+      <nav class="main-nav">
+        <button class="nav-item" data-view="integrations"><span>⌁</span> Integrationen</button>
+        <button class="nav-item" data-view="settings"><span>⚙</span> Einstellungen</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="privacy-card"><span class="privacy-icon">◈</span><div><b>Deine Daten. Deine Kontrolle.</b><small>Self-hosted ready · Open Source</small></div></div>
+        <div class="profile"><div class="profile-avatar">HZ</div><div><b>Workspace Owner</b><small>Administrator</small></div><span class="more">···</span></div>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuToggle" aria-label="Menü öffnen">☰</button>
+        <div class="breadcrumbs">Workspace <span>/</span> <b id="crumb">Übersicht</b></div>
+        <div class="top-actions"><span class="system-status"><i></i> System bereit</span><button class="icon-button" aria-label="Benachrichtigungen">♧</button><div class="top-avatar">HZ</div></div>
+      </header>
+      <div class="content">
+        <section class="welcome-row">
+          <div><p class="eyebrow">MONTAG, DEIN WORKSPACE</p><h1 id="pageTitle">Guten Tag! <span>✦</span></h1><p class="subheading" id="pageSubtitle">Was möchtest du heute erledigen?</p></div>
+          <button class="primary-button" id="newTask"><span>＋</span> Neue Aufgabe</button>
+        </section>
+        <section class="hero-card">
+          <div class="hero-copy"><div class="hero-tag"><span>✳</span> DEIN KI-ASSISTENT</div><h2>Eine Idee? Eine Aufgabe?<br><span>Leg einfach los.</span></h2><p>Dein zentraler Ort für Fragen, Planung und produktives Arbeiten.</p>
+            <form id="heroForm" class="hero-input"><span>✳</span><input id="heroPrompt" placeholder="Frag deinen Assistenten etwas ..." autocomplete="off"><button aria-label="Senden">→</button></form>
+            <div class="prompt-chips"><button data-prompt="Hilf mir, meinen Tag zu planen.">✦ Tagesplanung</button><button data-prompt="Fasse meine offenen Aufgaben zusammen.">☷ Aufgaben prüfen</button><button data-prompt="Erstelle eine erste Projekt-Checkliste.">▤ Checkliste erstellen</button></div>
+          </div><div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orb-core">✳</div><span class="float-chip chip-one">✦ KI bereit</span><span class="float-chip chip-two">◈ Privat</span><span class="float-chip chip-three">⌘ Modular</span></div>
+        </section>
+        <div class="section-heading"><div><h2>Dein Überblick</h2><p>Alles Wichtige an einem Ort.</p></div><button class="text-button" data-view="tasks">Alle Aktivitäten →</button></div>
+        <section class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Offene Aufgaben</span><span class="stat-icon violet">☷</span></div><strong id="taskCount">3</strong><small><span class="muted-dot"></span> Für deinen Workspace</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Dokumente</span><span class="stat-icon blue">▤</span></div><strong>0</strong><small>Noch keine Dokumente angelegt</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Automatisierungen</span><span class="stat-icon green">⌘</span></div><strong>0</strong><small>Noch keine Workflows aktiv</small></article>
+          <article class="stat-card"><div class="stat-top"><span>KI-Status</span><span class="stat-icon amber">✳</span></div><strong class="status-word">Demo</strong><small>KI-Anbieter noch nicht verbunden</small></article>
+        </section>
+        <section class="lower-grid">
+          <article class="panel task-panel"><div class="panel-heading"><div><h3>Zuletzt hinzugefügt</h3><p>Deine nächsten Schritte</p></div><button class="dots" aria-label="Weitere Optionen">···</button></div><div id="taskList" class="task-list"><label class="task-row"><input type="checkbox"><span class="task-check"></span><span class="task-text"><b>Projektziele definieren</b><small>Projektplanung</small></span><span class="priority high">Hoch</span></label><label class="task-row"><input type="checkbox"><span class="task-check"></span><span class="task-text"><b>KI-Anbieter evaluieren</b><small>Technik</small></span><span class="priority medium">Mittel</span></label><label class="task-row"><input type="checkbox"><span class="task-check"></span><span class="task-text"><b>Erste Module planen</b><small>Produkt</small></span><span class="priority low">Normal</span></label></div><button class="panel-link" data-view="tasks">Aufgaben verwalten <span>→</span></button></article>
+          <article class="panel activity-panel"><div class="panel-heading"><div><h3>Aktivität</h3><p>Was in deinem Workspace passiert</p></div><span class="live-label"><i></i> LIVE</span></div><div class="empty-activity"><div class="empty-icon">◷</div><b>Hier ist noch Platz für Neues.</b><p>Deine Aktivitäten und KI-Aktionen erscheinen hier, sobald du loslegst.</p></div></article>
+        </section>
+        <footer>OPEN ASSISTANT OS <span>·</span> Open Source, modular und unter deiner Kontrolle <span class="version">MVP Preview 0.1</span></footer>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <dialog id="chatDialog" class="chat-dialog"><div class="dialog-head"><div><span class="dialog-mark">✳</span><div><b>KI-Assistent</b><small>Interaktive Vorschau</small></div></div><button id="closeChat" aria-label="Schließen">×</button></div><div class="chat-messages" id="chatMessages"><div class="assistant-message">Hallo! Ich bin dein Open Assistant. Die Oberfläche ist aktuell eine Vorschau – verbinde später einen KI-Anbieter in den Einstellungen, damit ich echte Antworten liefern kann. Was möchtest du ausprobieren?</div></div><form id="chatForm" class="chat-compose"><input id="chatPrompt" placeholder="Schreib eine Nachricht ..." autocomplete="off"><button aria-label="Senden">↑</button></form></dialog>
+  <script src="./app.js"></script>
+</body>
+</html>
