@@ -8,6 +8,7 @@
   "scripts": {
     "start": "node apps/server/server.js",
     "dev": "node --watch apps/server/server.js",
-    "check": "node --check apps/server/server.js && node --check apps/web/app.js"
+    "check": "node --check apps/server/server.js && node --check packages/ai-core/src/providers.js && node --check apps/web/app.js",
+    "test": "node --test"
   }
 }
