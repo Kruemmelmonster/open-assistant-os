@@ -1,27 +1,32 @@
 # Web app
 
-The first Open Assistant OS web-app MVP is a lightweight, dependency-free dashboard prototype.
+The web app is a dependency-free dashboard served by the Node.js backend.
 
 ## Run locally
 
-Open `index.html` in a modern browser. No build step or package installation is required.
+From the repository root:
 
-## Included in this preview
+```bash
+cp .env.example .env
+# Configure OPENAI_API_KEY or switch AI_PROVIDER to ollama
+npm start
+```
 
-- Responsive workspace layout and navigation
-- Dashboard overview with task cards
-- Add and complete local demo tasks (browser session only)
-- Interactive assistant preview with sample responses
-- Placeholder navigation for upcoming modules
+Open http://127.0.0.1:3000. Node.js 20 or newer is required. See [../server/README.md](../server/README.md) for provider setup.
 
-## Important
+## Included
 
-The assistant is **not connected to an AI provider yet**. Chat replies are preview responses. Tasks are held in page memory and are not persisted. Do not use this preview for sensitive or production data.
+- Responsive workspace dashboard and navigation
+- Real chat requests through the backend API
+- OpenAI and Ollama provider status
+- Tasks with add/complete actions
+- Browser-local task and conversation history
+- Friendly error states when the backend or provider is unavailable
 
-## Next implementation steps
+## Data and privacy
 
-1. Add a backend API and authentication.
-2. Implement provider configuration with server-side secret storage.
-3. Add a provider-agnostic AI interface and streaming chat.
-4. Persist conversations and tasks with user-controlled retention.
-5. Add tests, accessibility checks and deployment documentation.
+Task and chat history currently live in the browser's localStorage for this browser profile. They are not synchronized and are not encrypted by this app. Clear the browser's site data to remove them. The provider API key remains on the backend and is never sent to the browser.
+
+## Limitations
+
+This is a local single-user MVP. There is no login, server-side database, multi-user isolation, document upload, automation execution, or production deployment hardening. Do not expose it publicly or use it for sensitive information yet.
