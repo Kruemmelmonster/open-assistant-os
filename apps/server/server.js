@@ -2,6 +2,7 @@ import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { createAIProvider } from "../../packages/ai-core/src/providers.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const WEB_ROOT = path.join(ROOT, "apps/web");
@@ -74,53 +75,8 @@ function checkRate(req) {
   return bucket.count <= 20;
 }
 
-function providerStatus() {
-  if (config.provider === "ollama") {
-    return { configured: true, provider: "ollama", model: config.ollamaModel, label: "Ollama (lokal)" };
-  }
-  if (config.provider === "openai") {
-    return { configured: Boolean(config.openaiKey), provider: "openai", model: config.openaiModel, label: "OpenAI" };
-  }
-  return { configured: false, provider: config.provider, model: null, label: "Unbekannter Anbieter" };
-}
-
-async function askOpenAI(messages) {
-  const response = await fetch(config.openaiBase + "/chat/completions", {
-    method: "POST",
-    headers: { "Authorization": `Bearer ${config.openaiKey}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      model: config.openaiModel,
-      messages: [
-        { role: "system", content: "Du bist Open Assistant OS, ein hilfreicher, klarer und sicherheitsbewusster Assistent. Antworte in der Sprache des Nutzers. Führe keine externen Aktionen aus und behaupte nicht, etwas ausgeführt zu haben." },
-        ...messages
-      ],
-      temperature: 0.7
-    }),
-    signal: AbortSignal.timeout(60_000)
-  });
-  const data = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(data.error?.message || `OpenAI meldet HTTP ${response.status}.`);
-  return data.choices?.[0]?.message?.content || "Ich konnte leider keine Antwort erzeugen.";
-}
-
-async function askOllama(messages) {
-  const response = await fetch(config.ollamaBase + "/api/chat", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      model: config.ollamaModel,
-      stream: false,
-      messages: [
-        { role: "system", content: "Du bist Open Assistant OS, ein hilfreicher, klarer und sicherheitsbewusster Assistent. Antworte in der Sprache des Nutzers. Führe keine externen Aktionen aus." },
-        ...messages
-      ]
-    }),
-    signal: AbortSignal.timeout(120_000)
-  });
-  const data = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(data.error || `Ollama meldet HTTP ${response.status}.`);
-  return data.message?.content || "Ich konnte leider keine Antwort erzeugen.";
-}
+const aiProvider = createAIProvider(config);
+function providerStatus() { return aiProvider.status; }
 
 async function serveStatic(req, res, pathname) {
   const route = pathname === "/" ? "/index.html" : decodeURIComponent(pathname);
@@ -164,7 +120,7 @@ const server = http.createServer(async (req, res) => {
         return { role: item.role, content: item.content.trim() };
       });
       if (messages[messages.length - 1].role !== "user") return send(res, 400, { error: "Die letzte Nachricht muss vom Nutzer stammen." });
-      const answer = config.provider === "ollama" ? await askOllama(messages) : await askOpenAI(messages);
+      const answer = await aiProvider.chat(messages);
       return send(res, 200, { answer, provider: status.provider, model: status.model });
     }
     if (req.method !== "GET" && req.method !== "HEAD") return send(res, 405, { error: "Methode nicht erlaubt." });
